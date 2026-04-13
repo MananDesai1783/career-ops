@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Dashboard (TUI)",
+      "runtimeExecutable": "go",
+      "runtimeArgs": ["run", "main.go"],
+      "cwd": "dashboard",
+      "port": null,
+      "note": "Terminal UI — bubbletea/charmbracelet. No HTTP port. Runs in terminal."
+    },
+    {
+      "name": "Portal Scanner",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scan.mjs"],
+      "port": null,
+      "note": "One-shot scanner — hits Greenhouse/Ashby/Lever APIs. No HTTP port."
+    },
+    {
+      "name": "Pipeline Verifier",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["verify-pipeline.mjs"],
+      "port": null,
+      "note": "One-shot health check for applications.md and reports/."
+    },
+    {
+      "name": "Doctor",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["doctor.mjs"],
+      "port": null,
+      "note": "One-shot system diagnostics — checks Node, Playwright, file structure."
+    },
+    {
+      "name": "Pattern Analyzer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["analyze-patterns.mjs"],
+      "port": null,
+      "note": "One-shot rejection pattern analysis across reports/."
+    }
+  ]
+}

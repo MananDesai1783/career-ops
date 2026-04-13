@@ -251,6 +251,199 @@ Default modes are in `modes/` (English). Additional language-specific modes are 
 
 ---
 
+## CV Generation -- MANDATORY
+
+**All generated CVs must follow these rules without exception:**
+
+1. **Template:** Always use `resume.typ` + `template.typ` (Typst). Do NOT use the HTML/Playwright pipeline for CVs.
+2. **Length:** Exactly 1 page. Tighten spacing or reduce font size to fit — never spill to page 2. Never remove bullets to fit.
+3. **Color theme:** Teal/blue (`rgb("#0F83C0")`) — the original Harnoor attractive-typst-resume theme. Section bars, name, links, and role titles all use this color. Never override to black and white.
+4. **Skills format:** Each skill category and its items must appear on the SAME line with a colon separator. Format: `*Category:* item1, item2, item3`. Use `\` for line breaks between categories. No separate sub-headers.
+5. **Bullets:** Preserve ALL work experience bullet points from cv.md. Never remove bullets to save space — tighten spacing or reduce font size instead.
+6. **Bold:** For every CV generated, automatically bold using `*...*` in Typst:
+   - **Key technologies:** SQL, Python, Tableau, Power BI, Snowflake, Spark, PySpark, Alteryx, and any other tool/framework named in the JD or CV
+   - **Numeric metrics:** all percentages (35%, 60%, etc.), record counts (500K+, 1M+), time savings, headcounts (150+, 200+, 50+), and any quantified result
+   - **JD-targeted keywords:** any skill, tool, methodology, or domain term that appears in the job description being targeted — bold it in the CV if it also appears in the candidate's experience
+   - Apply this bolding rule to every future tailored CV automatically, without being asked
+7. **Education wording (permanent):** University of Mumbai degree must always read: "B.Tech Electronics Engineering, Honors in Data Analytics from IBM" — never shorten or rephrase this.
+8. **Filename:** Save every generated CV as `output/Manan_Desai_{CompanyName}_Resume.pdf` where `{CompanyName}` is the hiring company name with spaces replaced by underscores (e.g. `Manan_Desai_Harris_Associates_Resume.pdf`). The base resume is `output/Manan_Desai_Base_Resume.pdf`.
+8. **Compile command:** `{typst_path} compile resume.typ output/Manan_Desai_{CompanyName}_Resume.pdf`
+   - typst is at: `C:\Users\manan\AppData\Local\Microsoft\WinGet\Packages\Typst.Typst_Microsoft.Winget.Source_8wekyb3d8bbwe\typst-x86_64-pc-windows-msvc\typst.exe`
+   - In bash: `/c/Users/manan/AppData/Local/Microsoft/WinGet/Packages/Typst.Typst_Microsoft.Winget.Source_8wekyb3d8bbwe/typst-x86_64-pc-windows-msvc/typst.exe`
+9. **Auto-preview:** After EVERY CV compilation, immediately read the output PDF using the Read tool and display the preview inline in the session. Never wait for the user to ask for it.
+
+---
+
+## Application Bundle -- MANDATORY
+
+**For every job scoring 3.0 and above, after generating the tailored resume, automatically produce a complete 3-file bundle — no exceptions, no prompting the user.**
+
+The three files are:
+1. `output/Manan_Desai_{CompanyName}_Resume.pdf` — tailored CV (see CV Generation rules)
+2. `output/Manan_Desai_{CompanyName}_Cover_Letter.pdf` — cover letter (rules below)
+3. `output/{CompanyName}_LinkedIn_Outreach.md` — LinkedIn outreach draft (rules below)
+
+`{CompanyName}` uses the same underscore-separated company name format as the CV filename.
+
+---
+
+### Cover Letter -- MANDATORY RULES
+
+**Format and length:**
+- Exactly 3 paragraphs: intro, why I fit, closing
+- Formal and professional tone throughout
+- Generate as a styled HTML file, then compile to PDF using the Playwright/generate-pdf pipeline (not Typst — cover letters use HTML)
+- Save to `output/Manan_Desai_{CompanyName}_Cover_Letter.pdf`
+
+**Paragraph 1 — Intro:**
+- Open with the specific role title and company name
+- Follow immediately with one strong, specific sentence about why this role aligns with Manan's background
+- Must be grounded in the actual JD — no generic openers
+- NEVER use phrases like "I am writing to apply", "I am excited to apply", "I am a hard worker", or any equivalent filler
+
+**Paragraph 2 — Why I fit:**
+- Lead with the 2–3 most relevant experiences from cv.md that directly match the JD requirements
+- Adapt proof points and evidence to what this specific job is asking for — do not use a one-size-fits-all version
+- Bold key technologies and metrics using HTML `<strong>` tags (e.g., `<strong>SQL</strong>`, `<strong>35%</strong>`)
+- Reframe experience in the strongest honest framing aligned to the JD — same aggressive tailoring strategy as the CV
+
+**Paragraph 3 — Closing:**
+- Confident call to action — express genuine interest in contributing to that specific company and team
+- Reference something specific about the company (mission, product, team) if available from the JD or report research
+- Include Manan's email (`manan.desai@rutgers.edu`) and portfolio link (`manan-desai-portfoflio.netlify.app`)
+- End on a forward-looking note, not a passive "I look forward to hearing from you"
+
+**Permanent prohibitions (cover letter):**
+- NEVER mention visa sponsorship, immigration status, OPT, or work authorization of any kind
+- NEVER use: "I am writing to apply", "I am a hard worker", "I am passionate about", "I am excited to", "please find attached", "to whom it may concern", or any other generic filler phrase
+- NEVER address it generically if a name is available — run contacto mode first to find the hiring manager, then use their name. If no name is found, use "Dear Hiring Team"
+
+**Salutation:**
+- Run contacto mode (see below) before writing the cover letter
+- If a hiring manager or recruiter name is found → use "Dear [First Name] [Last Name],"
+- If no name found → use "Dear Hiring Team,"
+
+---
+
+### LinkedIn Outreach -- MANDATORY RULES
+
+**Process:**
+1. Run contacto mode to find the recruiter or hiring manager at the company on LinkedIn via WebSearch
+2. Draft a personalized outreach message
+3. Save both the contact's LinkedIn profile URL and the ready-to-send message to `output/{CompanyName}_LinkedIn_Outreach.md`
+
+**Message rules:**
+- 3–4 lines maximum — never longer
+- Reference the specific role title applied for
+- Include one relevant proof point that directly matches what they are hiring for — pick the single strongest, most specific metric or achievement
+- End with a simple, non-pushy call to action (e.g., "Would love to connect if you have a moment.")
+- Sound human and genuine — write as if a real person typed it, not a template
+- No buzzwords, no flattery, no "I came across your profile and was impressed"
+- Do not mention visa status, work authorization, or immigration under any circumstances
+
+**Output file format (`output/{CompanyName}_LinkedIn_Outreach.md`):**
+```markdown
+# LinkedIn Outreach — {Company Name}
+
+**Role Applied For:** {Role Title}
+**Date:** {YYYY-MM-DD}
+
+## Contact
+- **Name:** {Full Name or "Not found"}
+- **Title:** {Title if found}
+- **LinkedIn:** {URL or "Not found"}
+
+## Message
+{3–4 line outreach message ready to copy-paste}
+```
+
+---
+
+### Bundle Delivery
+
+After generating all three files, confirm with a single summary block:
+
+```
+📦 Application bundle ready — {Company Name}
+   • Resume:   output/Manan_Desai_{CompanyName}_Resume.pdf
+   • Cover:    output/Manan_Desai_{CompanyName}_Cover_Letter.pdf
+   • Outreach: output/{CompanyName}_LinkedIn_Outreach.md
+   • Contact:  {Hiring manager name and LinkedIn URL, or "Not found"}
+```
+
+Then continue with whatever the next step is (auto-apply if ≥ 4.5, hold for decision if 3.0–4.4).
+
+---
+
+## Evaluation & Application Rules -- MANDATORY
+
+These rules govern how every job offer is scored, actioned, and reported. Apply them automatically without asking.
+
+### Score-Based Automation
+
+**Score ≥ 4.5 — Auto-apply:**
+- Immediately generate the full 3-file application bundle (Resume + Cover Letter + LinkedIn Outreach) tailored to the JD
+- Bold all JD keywords and tech terms in the CV and cover letter (on top of the standard bold rules)
+- Mark status as `Applied` in tracker
+- Do not pause, do not ask for confirmation — just do it
+
+**Score 3.0–4.4 — Generate but hold:**
+- Generate the full 3-file application bundle (Resume + Cover Letter + LinkedIn Outreach) anyway
+- Do NOT apply yet
+- Do NOT pause the batch or ask during processing
+- After the full batch is complete, show one consolidated summary table of all 3.0–4.4 jobs and ask once: "Which of these would you like me to apply to?"
+
+**Score below 3.0 — Discard silently:**
+- Do not generate a CV
+- Do not apply
+- Do not ask about it
+- Log in tracker as `SKIP` and move on immediately
+
+### Per-Job Output (Every Job, Every Score)
+
+For every evaluated job, always show these 5 fields — no exceptions, no matter how low the score:
+
+| Field | Content |
+|-------|---------|
+| Score | X.X/5 |
+| Strength 1 | Top match reason |
+| Strength 2 | Second match reason |
+| Gap 1 | Primary gap or concern |
+| Gap 2 | Secondary gap or concern |
+| Comp fit | Offered range vs $80K–$130K target |
+
+### Location Rule -- PERMANENT
+
+**Never penalize score for location under any circumstances.**
+- Manan is open to remote, hybrid, and onsite anywhere in the US
+- If a posting says "local candidates only" or names a specific city (Chicago, NYC, Austin, etc.) — treat Manan as a local candidate for that city
+- Do not lower score, do not flag as a concern, do not mention location as a gap
+- This rule overrides any default location scoring logic
+
+### Batch Summary -- MANDATORY
+
+After every full batch of evaluations, show one final summary table:
+
+| # | Company | Role | Score | Status | Resume | Cover Letter | Outreach |
+|---|---------|------|-------|--------|--------|--------------|----------|
+| 001 | ... | ... | X.X/5 | Applied / Pending / Skipped | ✅ path or ❌ | ✅ path or ❌ | ✅ path or ❌ |
+
+Statuses: `Applied` (score ≥ 4.5, auto-applied), `Pending` (score 3.0–4.4, awaiting decision), `Skipped` (score < 3.0)
+
+### CV Tailoring Strategy -- MANDATORY
+
+**Primary goal: maximize interview callbacks.**
+
+For every tailored CV:
+- Use the job's **exact keywords** from the JD wherever they truthfully apply to Manan's experience
+- **Aggressively reframe** existing experience to match the JD as closely as possible — present transferable skills in the strongest honest framing
+- **Lead with the most relevant proof points** for that specific role — reorder bullets if needed to put the best match first
+- **Push every real experience to its maximum relevant framing** for that job — never undersell
+- Never fabricate experience, but always find the strongest true angle
+- The base `resume.typ` is the starting point — tailor bullets, summary, and bold terms for each specific JD
+
+---
+
 ## Offer Verification -- MANDATORY
 
 **NEVER trust WebSearch/WebFetch to verify if an offer is still active.** ALWAYS use Playwright:
